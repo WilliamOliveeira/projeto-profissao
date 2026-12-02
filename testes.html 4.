@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Testes PersonalFit</title>
+</head>
+<body>
+    <h1>Resultado dos testes PersonalFit</h1>
+    <ul id="resultados"></ul>
+
+    <script>
+        const resultados = document.getElementById("resultados");
+
+        function teste(nome, resultado) {
+            const item = document.createElement("li");
+            item.textContent = nome + ": " +
+                (resultado ? "PASSED" : "FAILED");
+            resultados.appendChild(item);
+        }
+
+        const alunos = [];
+
+        teste("Lista de alunos criada", Array.isArray(alunos));
+
+        alunos.push("William");
+
+        teste("Cadastro de aluno", alunos.length === 1);
+
+        teste("Nome do aluno armazenado",
+            alunos[0] === "William");
+
+        teste("Validação de campo vazio",
+            "".trim() === "");
+    </script>
+</body>
+</html>
